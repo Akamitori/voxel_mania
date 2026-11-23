@@ -29,11 +29,11 @@ namespace math_ops {
         return start + factor * (end - start);
     }
 
-    
+
     inline int max_int(const int a, const int b) {
         return a > b ? a : b;
     }
-    
+
     inline int min_int(const int a, const int b) {
         return a < b ? a : b;
     }
@@ -63,7 +63,7 @@ namespace math_ops {
         return a < b ? a : b;
     }
 
-    inline float ceil_f(const float a) {    
+    inline float ceil_f(const float a) {
         return ceilf(a);
     }
 
@@ -78,7 +78,7 @@ namespace math_ops {
     inline int floor_f_to_int(const float a) {
         return static_cast<int>(floorf(a));
     }
-    
+
     inline double floor_d(const double a) {
         return floor(a);
     }
@@ -100,15 +100,15 @@ namespace math_ops {
     inline int round_f_to_int(const float a) {
         return (int)round_f(a);
     }
-    
+
     inline double clamp_d(const double value, const double lower, const double upper) {
         return min_d(upper, max_d(lower, value));
     }
-    
+
     inline float clamp_f(const float value, const float lower, const float upper) {
         return min_f(upper, max_f(lower, value));
     }
-    
+
 
 }
 

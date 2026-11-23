@@ -184,8 +184,7 @@ Matrix4D LookAtMatrix(const Vector3D observer_position, const Vector3D observer_
 }
 
 
-Matrix4D MakeOrthoProjection(const float left, const float right, const float top, const float bottom, const float near,
-                             const float far) {
+Matrix4D MakeOrthoProjection(const float left, const float right, const float top, const float bottom, const float near, const float far) {
     assert(top < bottom && "top must be < bottom for Y+ down camera space");
     const float w_inv = 1.f / (right - left);
     const float h_inv = 1.f / (-bottom + top); //flip so we map small camera y to higher NDC ys
