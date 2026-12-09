@@ -8,5 +8,5 @@ struct Vector2D {
     float y;
 };
 
-LINEARALGEBRA_EXPORT float dot(const Vector2D *a, const Vector2D *b);
+LINEARALGEBRA_EXPORT float dot(const Vector2D &a, const Vector2D &b);
 #endif //VECTOR2D_H

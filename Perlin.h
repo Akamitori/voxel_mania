@@ -1,59 +1,33 @@
 ﻿#ifndef PERLIN_H
 #define PERLIN_H
 
-
 #include "RandomNumberGeneration.h"
-#include "libraries/math/Vector2D.h"
 
-class Perlin {
-    static constexpr int Permutation_Size=512;
-    int permutation[Permutation_Size]{};
-    float frequency{};
-    int octaves{};
-    RandomNumberGeneration rng;
-    static constexpr int Gradient_Vector_Size=12;
-    Vector2D GradientVectors[Gradient_Vector_Size] = {
-            Vector2D{1.0f, 0.0f}, // Right
-            Vector2D{0.0f, 1.0f}, // Up
-            Vector2D{-1.0f, 0.0f}, // Left
-            Vector2D{0.0f, -1.0f}, // Down
-            Vector2D{0.7071f, 0.7071f}, // Diagonal: Top-right (√2/2, √2/2)
-            Vector2D{-0.7071f, 0.7071f}, // Diagonal: Top-left (-√2/2, √2/2)
-            Vector2D{-0.7071f, -0.7071f}, // Diagonal: Bottom-left (-√2/2, -√2/2)
-            Vector2D{0.7071f, -0.7071f}, // Diagonal: Bottom-right (√2/2, -√2/2)
-            Vector2D{0.8944f, 0.4472f}, // Slightly angled: (1, 0.5) normalized
-            Vector2D{-0.8944f, 0.4472f}, // Slightly angled: (-1, 0.5) normalized
-            Vector2D{-0.8944f, -0.4472f}, // Slightly angled: (-1, -0.5) normalized
-            Vector2D{0.8944f, -0.4472f}, // Slightly angled: (1, -0.5) normalized
-    };
-
-    explicit Perlin(const unsigned int seed, const float frequency) : frequency{frequency}, rng{CreateRandomEngine(seed)} {
-        CalculatePermutation(*this);
-    }
-
-    explicit Perlin(const unsigned int seed, const float frequency, const int octaves) : frequency{frequency}, octaves(octaves), rng{CreateRandomEngine(seed)} {
-        CalculatePermutation(*this);
-    }
-
-    friend Perlin CreatePerlin(unsigned int seed, float frequency);
-    friend Perlin CreatePerlinFBM(unsigned int seed, float frequency, int octaves);
-
-    friend double Noise2D(const Perlin &p, float x, float y);
-
-    friend void CalculatePermutation(Perlin &p);
-
-    friend double FBMNoise2D(const Perlin &p, float x, float y);
+constexpr int PERMUTATION_SIZE = 256;
+constexpr int PERMUTATION_TOTAL=512;
+constexpr int MOD_MASK=PERMUTATION_SIZE-1;
+struct Perlin_pars {
+    float frequency{1};
+    int octaves{0};
+    float persistence{0.5};
+    uint64_t seed{0};
+    uint8_t permutations[PERMUTATION_TOTAL];
 };
 
-Perlin CreatePerlin(unsigned int seed, float frequency);
-Perlin CreatePerlinFBM(unsigned int seed, float frequency, int octaves);
+Perlin_pars create_perlin(unsigned int seed, float frequency);
+Perlin_pars create_perlin_FBM(unsigned int seed, float frequency, int octaves, float persistence);
 
-double Noise2D(const Perlin &p, float x, float y);
-double FBMNoise2D(const Perlin &p, float x, float y);
+float noise_1D_perlin(const Perlin_pars& p,float x);
+float noise_2D_perlin(const Perlin_pars& p,float x,float y);
+float noise_3D_perlin(const Perlin_pars& p,float x,float y,float z);
+
+float noise_1D_perlin_FBM(const Perlin_pars& p,float x);
+float noise_2D_perlin_FBM(const Perlin_pars& p,float x,float y);
+float noise_3D_perlin_FBM(const Perlin_pars& p,float x,float y,float z);
 
 
 #ifndef NDEBUG
-void CreatePerlinNoiseImage(const Perlin &p, const char* filename, int width, int height);
+void CreatePerlinNoiseImage(const Perlin_pars &p, const char *filename, int width, int height);
 #endif
 
 
