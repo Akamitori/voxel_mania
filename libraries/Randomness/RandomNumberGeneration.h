@@ -2,8 +2,21 @@
 #define RANDOMNUMBERGENERATION_H
 
 #include <random>
+#include "randomness_export.h"
 
+class RandomNumberGeneration;
 
+// Declared (with their export linkage) before the class, so the friend declarations below
+// refer to these same functions instead of introducing non-exported ones (MSVC C2375).
+RANDOMNESS_EXPORT RandomNumberGeneration CreateRandomEngine(unsigned int seed);
+
+RANDOMNESS_EXPORT int RandomIntInclusive(RandomNumberGeneration &randomEngine, int min, int max);
+
+RANDOMNESS_EXPORT float RandomFloatExclusive(RandomNumberGeneration &randomEngine, float min, float max);
+
+RANDOMNESS_EXPORT double RandomDoubleExclusive(RandomNumberGeneration &randomEngine, double min, double max);
+
+// Not exported: it has no member functions, only state touched through the free functions above.
 class RandomNumberGeneration {
     unsigned int seed{0};
     std::mt19937 engine{0};
@@ -31,13 +44,5 @@ class RandomNumberGeneration {
 
     friend double RandomDoubleExclusive(RandomNumberGeneration &randomEngine, double min, double max);
 };
-
-RandomNumberGeneration CreateRandomEngine(unsigned int seed);
-
-int RandomIntInclusive(RandomNumberGeneration &randomEngine, int min, int max);
-
-float RandomFloatExclusive(RandomNumberGeneration &randomEngine, float min, float max);
-
-double RandomDoubleExclusive(RandomNumberGeneration &randomEngine, double min, double max);
 
 #endif //RANDOMNUMBERGENERATION_H

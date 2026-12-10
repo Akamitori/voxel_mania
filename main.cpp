@@ -18,8 +18,8 @@
 #include "libraries/Renderer/Camera.h"
 
 #include "Main_Containers.h"
-#include "Perlin.h"
 #include "AssetLoader.h"
+#include "Perlin.h"
 
 // void calculate_frustum_planes_and_check_for_visibility(const Matrix4D &world_space_matrix, AppData &appData,
 //                                                        const Matrix4D &triangle_model_view_space,
