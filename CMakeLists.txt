@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.30)
+﻿cmake_minimum_required(VERSION 3.30)
 project(voxel_mania)
 
 # Single-config generators only: the external library cache (cmake_scripts/external_lib_import.cmake)
@@ -80,8 +80,6 @@ add_executable(voxel_mania
         main.cpp
         InputHandling.cpp
         AppData.h
-        RandomNumberGeneration.cpp
-        Perlin.cpp
 )
 
 
@@ -100,6 +98,7 @@ target_link_libraries(voxel_mania
         Trigonometry
         Custom_Containers
         AssetLoader
+        Randomness
 )
 
 # Copy shaders

@@ -1,4 +1,4 @@
-include(../../cmake_scripts/link_and_export_utilities.cmake)
+﻿include(../../cmake_scripts/link_and_export_utilities.cmake)
 
 add_and_export_library(Renderer TYPE SHARED FILES
         Renderer.cpp
