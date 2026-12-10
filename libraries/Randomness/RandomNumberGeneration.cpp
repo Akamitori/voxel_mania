@@ -17,7 +17,7 @@ int RandomIntInclusive(RandomNumberGeneration &randomEngine, const int min, cons
 }
 
 float RandomFloatExclusive(RandomNumberGeneration &randomEngine, const float min, const float max) {
-    if (!math_ops::is_equal(randomEngine.min_f, min) || !math_ops::is_equal(randomEngine.max_f, max)) {
+    if (!math_ops::is_equal_f(randomEngine.min_f, min) || !math_ops::is_equal_f(randomEngine.max_f, max)) {
         randomEngine.d_f = std::uniform_real_distribution{min, max};
         randomEngine.min_f = min;
         randomEngine.max_f = max;
@@ -26,7 +26,7 @@ float RandomFloatExclusive(RandomNumberGeneration &randomEngine, const float min
 }
 
 double RandomDoubleExclusive(RandomNumberGeneration &randomEngine, const double min, const double max) {
-    if (!math_ops::is_equal(randomEngine.min_d, min) || !math_ops::is_equal(randomEngine.max_d, max)) {
+    if (!math_ops::is_equal_d(randomEngine.min_d, min) || !math_ops::is_equal_d(randomEngine.max_d, max)) {
         randomEngine.d_d = std::uniform_real_distribution{min, max};
         randomEngine.min_d = min;
         randomEngine.max_d = max;

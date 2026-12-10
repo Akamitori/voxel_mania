@@ -2283,7 +2283,7 @@ void Set_Resolution_Params(const int new_screen_width, const int new_screen_heig
         const float v4_to_v6 = magnitude(v_4 - v_6);
 
         // we can store this
-        const float max_diameter = math_ops::ceil(math_ops::max(v0_to_v6, v4_to_v6));
+        const float max_diameter = math_ops::ceil_f(math_ops::max_f(v0_to_v6, v4_to_v6));
 
         // and this
         // find the texel size for this particular shadow layer using the diameter
@@ -2393,8 +2393,8 @@ void Calculate_Directional_Light_MVP_Matrix(int light_index) {
 
         //get the camera space position for this particular light (in light space)
         const float texel_size = frustum_split.physica_texel_size_t;
-        const float x_camera_light_space = math_ops::floor_to_int((bb_max.x + bb_min.x) / (2 * texel_size)) * texel_size;
-        const float y_camera_light_space = math_ops::floor_to_int((bb_max.y + bb_min.y) / (2 * texel_size)) * texel_size;
+        const float x_camera_light_space = math_ops::floor_f_to_int((bb_max.x + bb_min.x) / (2 * texel_size)) * texel_size;
+        const float y_camera_light_space = math_ops::floor_f_to_int((bb_max.y + bb_min.y) / (2 * texel_size)) * texel_size;
         const float z_camera_light_space = bb_min.z;
 
         const Vector3D camera_pos_light_space = {x_camera_light_space, y_camera_light_space, z_camera_light_space};

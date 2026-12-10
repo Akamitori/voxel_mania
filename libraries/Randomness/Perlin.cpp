@@ -124,7 +124,7 @@ float noise_1D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL],
     x *= frequency;
 
     // get the int part of the x
-    const int x_int_part = math_ops::floor_to_int(x);
+    const int x_int_part = math_ops::floor_f_to_int(x);
 
     // map that to a line permutation
     const int X = x_int_part & MOD_MASK;
@@ -147,7 +147,7 @@ float noise_1D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL],
     // get the fade function that will be used as an interpolation factor
     const double u = fade(xf);
 
-    return math_ops::lerp(dot_left, dot_Right, u);
+    return math_ops::lerp_d(dot_left, dot_Right, u);
 }
 
 float noise_2D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL], float frequency, float x, float y) {
@@ -155,8 +155,8 @@ float noise_2D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL],
     y *= frequency;
 
     // get the int part floored
-    const int xi = math_ops::floor_to_int(x);
-    const int yi = math_ops::floor_to_int(y);
+    const int xi = math_ops::floor_f_to_int(x);
+    const int yi = math_ops::floor_f_to_int(y);
 
     // map that to cell
     const int X = xi & MOD_MASK;
@@ -189,8 +189,8 @@ float noise_2D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL],
     const float v = fade(yf);
 
     // lerp the values first across y then across x
-    return math_ops::lerp(math_ops::lerp(dotBottomLeft, dotTopLeft, v),
-                          math_ops::lerp(dotBottomRight, dotTopRight, v),
+    return math_ops::lerp_f(math_ops::lerp_f(dotBottomLeft, dotTopLeft, v),
+                          math_ops::lerp_f(dotBottomRight, dotTopRight, v),
                           u
     );
 }
@@ -201,9 +201,9 @@ float noise_3D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL],
     z *= frequency;
 
     // get the int part floored
-    const int xi = math_ops::floor_to_int(x);
-    const int yi = math_ops::floor_to_int(y);
-    const int zi = math_ops::floor_to_int(z);
+    const int xi = math_ops::floor_f_to_int(x);
+    const int yi = math_ops::floor_f_to_int(y);
+    const int zi = math_ops::floor_f_to_int(z);
 
     // map that to cell
     const int X = xi & MOD_MASK;
@@ -250,16 +250,16 @@ float noise_3D_perlin_internal(const uint8_t (&permutations)[PERMUTATION_TOTAL],
     const float w = fade(zf);
 
     // 
-    const float lerp_z_1 = math_ops::lerp(bottomface_dotBottomLeft, topface_dotBottomLeft, w);
-    const float lerp_z_2 = math_ops::lerp(bottomface_dotTopLeft, topface_dotTopLeft, w);
-    const float lerp_z_3 = math_ops::lerp(bottomface_dotBottomRight, topface_dotBottomRight, w);
-    const float lerp_z_4 = math_ops::lerp(bottomface_dotTopRight, topface_dotTopRight, w);
+    const float lerp_z_1 = math_ops::lerp_f(bottomface_dotBottomLeft, topface_dotBottomLeft, w);
+    const float lerp_z_2 = math_ops::lerp_f(bottomface_dotTopLeft, topface_dotTopLeft, w);
+    const float lerp_z_3 = math_ops::lerp_f(bottomface_dotBottomRight, topface_dotBottomRight, w);
+    const float lerp_z_4 = math_ops::lerp_f(bottomface_dotTopRight, topface_dotTopRight, w);
 
 
-    const float lerp_y_1 = math_ops::lerp(lerp_z_1, lerp_z_2, v);
-    const float lerp_y_2 = math_ops::lerp(lerp_z_3, lerp_z_4, v);
+    const float lerp_y_1 = math_ops::lerp_f(lerp_z_1, lerp_z_2, v);
+    const float lerp_y_2 = math_ops::lerp_f(lerp_z_3, lerp_z_4, v);
 
-    const float final_lerp = math_ops::lerp(lerp_y_1, lerp_y_2, u);
+    const float final_lerp = math_ops::lerp_f(lerp_y_1, lerp_y_2, u);
 
     return final_lerp;
 }
