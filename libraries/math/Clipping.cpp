@@ -227,7 +227,7 @@ bool clip_polyhedron(const Polyhedron *polyhedron, const Plane &plane, Polyhedro
             }
 
 
-            if (new_edge && math_ops::max(new_edge->vertex_index[0], new_edge->vertex_index[1]) == 0xFF) {
+            if (new_edge && math_ops::max_u8(new_edge->vertex_index[0], new_edge->vertex_index[1]) == 0xFF) {
                 // The input polyhedron was invalid.
                 *result = *polyhedron;
                 return (true);

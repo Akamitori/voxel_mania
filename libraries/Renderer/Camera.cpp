@@ -35,7 +35,7 @@ void PrintPosition(const Camera &camera) {
 void RotateCamera(Camera &camera, const short azimuth_modifier, const short elevation_modifier) {
     assert(("Rotation invoked without any rotation taking place" && (azimuth_modifier != 0 || elevation_modifier != 0)));
     assert(
-        ("Elevation is 90 degrees which is not covered" && !math_ops::is_equal(camera.max_elevation_rotation,
+        ("Elevation is 90 degrees which is not covered" && !math_ops::is_equal_f(camera.max_elevation_rotation,
             DegreeToRadians
             (90.f))));
 
@@ -47,10 +47,10 @@ void RotateCamera(Camera &camera, const short azimuth_modifier, const short elev
     if (elevation_modifier != 0) {
         camera.elevation += static_cast<float>(elevation_modifier) * camera.rotation_speed_x;
         camera.elevation = normalize_radians(camera.elevation);
-        camera.elevation = math_ops::clamp(camera.elevation, -camera.max_elevation_rotation, camera.max_elevation_rotation);
+        camera.elevation = math_ops::clamp_f(camera.elevation, -camera.max_elevation_rotation, camera.max_elevation_rotation);
     }
 
-    if (math_ops::is_equal(camera.azimuth, 0) && math_ops::is_equal(camera.elevation, 0)) {
+    if (math_ops::is_equal_f(camera.azimuth, 0) && math_ops::is_equal_f(camera.elevation, 0)) {
         camera.right = camera.basis_right;
         camera.up = camera.basis_up;
         camera.forward = camera.basis_forward;

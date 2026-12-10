@@ -227,27 +227,27 @@ Matrix4D PerspectiveProjectionMatrix(const float FOV, const float z_near, const 
 
 Vector3D Lerp(const Vector3D &v1, const Vector3D &v2, const float factor) {
     return {
-        math_ops::lerp(v1.x, v2.x, factor),
-        math_ops::lerp(v1.y, v2.y, factor),
-        math_ops::lerp(v1.z, v2.z, factor),
+        math_ops::lerp_f(v1.x, v2.x, factor),
+        math_ops::lerp_f(v1.y, v2.y, factor),
+        math_ops::lerp_f(v1.z, v2.z, factor),
     };
 }
 
 Vector4D Lerp(const Vector4D &v1, const Vector4D &v2, const float factor) {
     return {
-        math_ops::lerp(v1.x, v2.x, factor),
-        math_ops::lerp(v1.y, v2.y, factor),
-        math_ops::lerp(v1.z, v2.z, factor),
-        math_ops::lerp(v1.w, v2.w, factor),
+        math_ops::lerp_f(v1.x, v2.x, factor),
+        math_ops::lerp_f(v1.y, v2.y, factor),
+        math_ops::lerp_f(v1.z, v2.z, factor),
+        math_ops::lerp_f(v1.w, v2.w, factor),
     };
 }
 
 Quaternion Lerp(const Quaternion &v1, const Quaternion &v2, const float factor) {
     return {
-        math_ops::lerp(v1.x, v2.x, factor),
-        math_ops::lerp(v1.y, v2.y, factor),
-        math_ops::lerp(v1.z, v2.z, factor),
-        math_ops::lerp(v1.w, v2.w, factor),
+        math_ops::lerp_f(v1.x, v2.x, factor),
+        math_ops::lerp_f(v1.y, v2.y, factor),
+        math_ops::lerp_f(v1.z, v2.z, factor),
+        math_ops::lerp_f(v1.w, v2.w, factor),
     };
 }
 
