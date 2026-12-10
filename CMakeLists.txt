@@ -99,6 +99,7 @@ target_link_libraries(voxel_mania
         Custom_Containers
         AssetLoader
         Randomness
+        SDF
 )
 
 # Copy shaders

@@ -64,6 +64,12 @@ GLuint DEBUG_brush_cursor_vbo=-1;
 size_t cursor_point_count = 0;
 Vector3D cursor_translation_from_origin{};
 
+static unsigned int DEBUG_contour3D_program;
+GLuint DEBUG_contour3D_vao=-1;
+GLuint DEBUG_contour3D_vbe=-1;
+GLuint DEBUG_contour3D_vbo=-1;
+size_t triangle_count_3d_contour=0;
+
 
 static void DEBUG_Draw_All_The_Stuff();
 
@@ -410,7 +416,9 @@ void OpenGLGlobalSetup() {
     world_geometry_program_cross_textures = InitializeProgram("program_for_transparent_cross_textures");
     world_unshaded_geometry_program = InitializeProgram("program_for_unshaded_textures");
     world_geometry_program_skeletal_models = InitializeProgram("program_for_skeletal_models");
-    DEBUG_contour_program= InitializeProgram("program_for_contours");
+    //we can do that since our code just passes the data
+    // what changes is how the vao interprets the buffer
+    DEBUG_contour_program=DEBUG_contour3D_program= InitializeProgram("program_for_contours");
     DEBUG_point_program= InitializeProgram("program_for_points");
     DEBUG_brush_cursor_program= InitializeProgram("brush_program");
 
@@ -524,6 +532,7 @@ void Renderer_Init(const int screen_width,
 
     glEnable(GL_CULL_FACE);
     glCullFace(GL_BACK);
+
     glFrontFace(GL_CCW);
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);
@@ -2026,6 +2035,42 @@ void DEBUG_SendContourDataToTheGPU(const Line2D *lines, size_t count) {
 
 }
 
+void DEBUG_SendContour3DDataToTheGPU(const Vector3D *vertices, size_t count, const uint32_t* indices, size_t index_count) {
+    const int pos_location_attr = 0;
+
+    triangle_count_3d_contour=index_count/3;
+
+    if (DEBUG_contour3D_vao!=-1) {
+        glBindBuffer(GL_ARRAY_BUFFER, DEBUG_contour3D_vbo);
+        glBufferData(GL_ARRAY_BUFFER, sizeof(Vector3D) * count, vertices, GL_STATIC_DRAW);
+
+        glBindVertexArray(DEBUG_contour3D_vao);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, DEBUG_contour3D_vbe);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(uint32_t)*index_count,indices,GL_STATIC_DRAW);
+        glBindVertexArray(0);
+
+        return;
+    }
+
+    glGenVertexArrays(1, &DEBUG_contour3D_vao);
+    glBindVertexArray(DEBUG_contour3D_vao);
+
+    glGenBuffers(1, &DEBUG_contour3D_vbo);
+    glBindBuffer(GL_ARRAY_BUFFER, DEBUG_contour3D_vbo);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(Vector3D) * count, vertices, GL_STATIC_DRAW);
+
+    glEnableVertexAttribArray(pos_location_attr);
+    glVertexAttribPointer(pos_location_attr, 3, GL_FLOAT, GL_FALSE, sizeof(Vector3D), nullptr);
+
+    glGenBuffers(1, &DEBUG_contour3D_vbe);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, DEBUG_contour3D_vbe);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(uint32_t)*index_count,indices,GL_STATIC_DRAW);
+
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
+
+}
+
 static float DEBUG_Slice_layer=0;
 
 void DEBUG_Modify_Slice_Layer(int value) {
@@ -2040,7 +2085,7 @@ void Debug_Draw_Grid() {
     glBindVertexArray(DEBUG_grid_vao);
 
 
-    glLineWidth(2.0f);
+    glLineWidth(1.0f);
 
     const GLint color_id =glGetUniformLocation(DEBUG_contour_program, "color");
     Vector3D v{0.25f, 0.25f, 0.25f};
@@ -2069,6 +2114,22 @@ void DEBUG_Draw_Contours() {
     glBindVertexArray(0);
     glUseProgram(0);
 }
+
+void DEBUG_Draw_3DContours() {
+    glUseProgram(DEBUG_contour3D_program);
+    glBindVertexArray(DEBUG_contour3D_vao);
+
+    const GLint color_id =glGetUniformLocation(DEBUG_contour3D_program, "color");
+    Vector3D v{1,1,0};
+    glUniform3fv(color_id, 1, &v.x);
+
+    glDrawElements(GL_TRIANGLES, triangle_count_3d_contour*3,GL_UNSIGNED_INT, nullptr);
+
+
+    glBindVertexArray(0);
+    glUseProgram(0);
+}
+
 
 void DEBUG_Draw_Points() {
     glUseProgram(DEBUG_point_program);
@@ -2100,10 +2161,11 @@ void Debug_Draw_Brush() {
 }
 
 void DEBUG_Draw_All_The_Stuff() {
-    Debug_Draw_Brush();
-    Debug_Draw_Grid();
-    DEBUG_Draw_Contours();
-    DEBUG_Draw_Points();
+    //Debug_Draw_Brush();
+    //Debug_Draw_Grid();
+    DEBUG_Draw_3DContours();
+    //DEBUG_Draw_Contours();
+    //DEBUG_Draw_Points();
 }
 
 
