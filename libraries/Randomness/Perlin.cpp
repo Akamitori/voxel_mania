@@ -2,6 +2,7 @@
 #include "Perlin.h"
 
 #include <cassert>
+#include <cstring>
 
 #include "RandomNumberGeneration.h"
 #include "Vector2D.h"
